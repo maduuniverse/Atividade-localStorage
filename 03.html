@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salvar Nome</title>
+</head>
+
+<body>
+    <input type="text" id="cor" placeholder="Digite sua cor favorita">
+    <button id="salvar">Salvar</button>
+    <button id="carregar">Carregar</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        document.getElementById("salvar").addEventListener("click", function () {
+            let cor = document.getElementById("cor").value;
+            localStorage.setItem("corFavorita", cor);
+        });
+
+        document.getElementById("carregar").addEventListener("click", function () {
+            let cor = localStorage.getItem("corFavorita");
+            document.getElementById("resultado").textContent =
+                "Sua cor favorita é " + cor + ".";
+        });
+    </script>
+</body>
+
+</html>

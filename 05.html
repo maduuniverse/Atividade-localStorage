@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salvar Nome</title>
+</head>
+
+<body>
+    <button id="contadorBtn">Clique aqui</button>
+
+    <p id="contador"></p>
+
+    <script>
+        let contador = localStorage.getItem("contador");
+
+        if (contador === null) {
+            contador = 0;
+        }
+
+        document.getElementById("contador").textContent =
+            "Contador: " + contador;
+
+        document.getElementById("contadorBtn").addEventListener("click", function () {
+            contador++;
+            localStorage.setItem("contador", contador);
+
+            document.getElementById("contador").textContent =
+                "Contador: " + contador;
+        });
+    </script>
+</body>
+
+</html>

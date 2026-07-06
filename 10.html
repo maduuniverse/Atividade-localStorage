@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salvar Nome</title>
+</head>
+
+<body>
+<button id="limpar">Limpar Dados</button>
+
+<p id="mensagem"></p>
+
+<script>
+document.getElementById("limpar").addEventListener("click", function () {
+
+    localStorage.clear();
+
+    document.getElementById("mensagem").textContent =
+        "Dados apagados.";
+});
+</script>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salvar Nome</title>
+</head>
+
+<body>
+    <textarea id="mensagem" rows="5" cols="30"></textarea>
+    <br><br>
+    <button id="salvar">Salvar</button>
+
+    <script>
+        window.onload = function () {
+            let mensagemSalva = localStorage.getItem("mensagem");
+
+            if (mensagemSalva) {
+                document.getElementById("mensagem").value = mensagemSalva;
+            }
+        };
+
+        document.getElementById("salvar").addEventListener("click", function () {
+            let mensagem = document.getElementById("mensagem").value;
+            localStorage.setItem("mensagem", mensagem);
+        });
+    </script>
+</body>
+
+</html>

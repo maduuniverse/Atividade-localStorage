@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salvar Nome</title>
+</head>
+
+<body>
+    <input type="text" id="nomeJogo" placeholder="Nome do jogo">
+    <input type="text" id="plataforma" placeholder="Plataforma">
+
+    <button id="cadastrar">Cadastrar</button>
+
+    <ul id="lista"></ul>
+
+    <script>
+        let jogos = JSON.parse(localStorage.getItem("jogos")) || [];
+
+        function mostrarJogos() {
+            let lista = document.getElementById("lista");
+            lista.innerHTML = "";
+
+            jogos.forEach(function (jogo) {
+                let li = document.createElement("li");
+
+                li.textContent =
+                    jogo.nome + " - " + jogo.plataforma;
+
+                lista.appendChild(li);
+            });
+        }
+
+        mostrarJogos();
+
+        document.getElementById("cadastrar").addEventListener("click", function () {
+
+            let jogo = {
+                nome: document.getElementById("nomeJogo").value,
+                plataforma: document.getElementById("plataforma").value
+            };
+
+            jogos.push(jogo);
+
+            localStorage.setItem("jogos", JSON.stringify(jogos));
+
+            mostrarJogos();
+        });
+    </script>
+</body>
+
+</html>

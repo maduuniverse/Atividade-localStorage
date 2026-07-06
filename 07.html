@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salvar Nome</title>
+</head>
+
+<body>
+    <input type="text" id="nomeFilme" placeholder="Nome do filme">
+    <input type="number" id="anoFilme" placeholder="Ano">
+
+    <button id="cadastrar">Cadastrar</button>
+
+    <ul id="lista"></ul>
+
+    <script>
+        let filmes = JSON.parse(localStorage.getItem("filmes")) || [];
+
+        function mostrarFilmes() {
+            let lista = document.getElementById("lista");
+            lista.innerHTML = "";
+
+            filmes.forEach(function (filme) {
+                let li = document.createElement("li");
+
+                li.textContent =
+                    filme.nome + " - " + filme.ano;
+
+                lista.appendChild(li);
+            });
+        }
+
+        mostrarFilmes();
+
+        document.getElementById("cadastrar").addEventListener("click", function () {
+
+            let filme = {
+                nome: document.getElementById("nomeFilme").value,
+                ano: document.getElementById("anoFilme").value
+            };
+
+            filmes.push(filme);
+
+            localStorage.setItem("filmes", JSON.stringify(filmes));
+
+            mostrarFilmes();
+        });
+    </script>
+</body>
+
+</html>
